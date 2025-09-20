@@ -11,9 +11,9 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-// Configure pool with SSL settings for Replit environment
+// Configure pool with secure SSL settings
 export const pool = new Pool({ 
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+  ssl: process.env.NODE_ENV === 'production' ? true : false
 });
 export const db = drizzle({ client: pool, schema });
